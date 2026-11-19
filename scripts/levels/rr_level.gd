@@ -27,6 +27,7 @@ var selected_process: Process = null
 @onready var queue_entrance_b: Marker2D = $QueueEntranceB
 
 func _ready() -> void:
+	scenario_index = GameManager.selected_scenario
 	processes = SCENARIO_SCRIPT.get_processes("RR", scenario_index)
 
 	var scheduler := RRScheduler.new(QUANTUM)
@@ -54,10 +55,25 @@ func _ready() -> void:
 
 	results_screen.continue_pressed.connect(_on_results_continue_pressed)
 
+	
 	instruction_screen.setup(
-		"Round Robin (RR)",
-		"Cada aluno poderá utilizar o bebedouro por até 2 unidades de tempo. Caso não termine, retornará ao final da fila.",
-		"Selecione sempre o primeiro aluno da fila e acompanhe o tempo restante de cada processo."
+		"Round Robin — Escalonamento Circular",
+		"COMO FUNCIONA:\n\n"
+		+ "O Round Robin divide o tempo da CPU em intervalos chamados "
+		+ "quantum. Cada processo pode executar por até um quantum "
+		+ "antes de dar a vez ao próximo.\n\n"
+		+ "No BebedourOS, o quantum é de 2 unidades de tempo. "
+		+ "Se um processo não terminar, ele retorna ao final da fila.",
+		"SUA MISSÃO:\n\n"
+		+ "Você controla a ordem de atendimento dos alunos. "
+		+ "Selecione sempre o primeiro aluno da fila de prontos.\n\n"
+		+ "Quando o quantum terminar, observe se o aluno concluiu "
+		+ "sua execução ou se precisará voltar à fila.",
+		"EXEMPLO:\n\n"
+		+ "Com quantum 2, se P1 precisa de 5 unidades e P2 de 3, "
+		+ "e ambos chegam no tempo 0, a execução será:\n"
+		+ "P1 (0–2) → P2 (2–4) → P1 (4–6) → "
+		+ "P2 (6–7) → P1 (7–8)."
 	)
 
 	instruction_screen.start_pressed.connect(_on_instruction_start_pressed)

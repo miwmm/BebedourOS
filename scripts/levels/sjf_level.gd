@@ -25,6 +25,7 @@ var current_process: Process = null
 
 
 func _ready() -> void:
+	scenario_index = GameManager.selected_scenario
 	print("SCRIPT EM EXECUÇÃO: ", get_script().resource_path)
 
 	# Carrega os processos do cenário selecionado.
@@ -58,10 +59,23 @@ func _ready() -> void:
 	hud.update_cpu(null)
 	hud.update_queue(ready_queue)
 
+
 	instruction_screen.setup(
-		"Shortest Job First (SJF)",
-		"No SJF, o processo com menor tempo de execução é escolhido entre os que já chegaram. Depois de começar, ele utiliza o bebedouro até terminar.",
-		"Selecione o aluno com menor tempo de execução entre os disponíveis na fila."
+		"SJF (Shortest Job First)",
+		"COMO FUNCIONA:\n\n"
+		+ "O SJF (Trabalho Mais Curto Primeiro) prioriza o processo que possui o menor tempo de "
+		+ "execução entre aqueles que já chegaram e estão prontos.\n\n"
+		+ "Nesta versão, o SJF é não preemptivo: depois que um processo "
+		+ "começa a executar, ele utiliza a CPU até terminar.",
+		"SUA MISSÃO:\n\n"
+		+ "Você é responsável por escolher qual aluno utilizará "
+		+ "o bebedouro. Observe o tempo de execução de cada aluno "
+		+ "que já chegou e selecione aquele com o menor tempo.\n\n"
+		+ "Atenção: um processo que ainda não chegou não pode "
+		+ "ser selecionado!",
+		"EXEMPLO:\n\n"
+		+ "Se P1 precisa de 5 unidades, P2 de 2 e P3 de 3, "
+		+ "e todos estão prontos, a ordem será P2 → P3 → P1."
 	)
 
 	instruction_screen.start_pressed.connect(

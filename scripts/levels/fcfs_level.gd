@@ -27,6 +27,8 @@ var current_process: Process = null
 
 
 func _ready() -> void:
+	scenario_index = GameManager.selected_scenario
+	
 	# Carrega os processos do cenário selecionado.
 	var processes: Array[Process] = SCENARIO_SCRIPT.get_processes(
 		"FCFS",
@@ -60,10 +62,24 @@ func _ready() -> void:
 	hud.update_cpu(null)
 	hud.update_queue(ready_queue)
 
+	
 	instruction_screen.setup(
-		"First Come, First Served (FCFS)",
-		"No FCFS, os processos são atendidos na ordem em que chegam. Cada aluno utiliza o bebedouro até terminar, sem ser interrompido.",
-		"Selecione os alunos na ordem de chegada e acompanhe como a fila é atendida."
+		"FCFS (First Come, First Served)",
+		"COMO FUNCIONA:\n\n"
+		+ "O FCFS (primeiro a chegar, primeiro a servir-se) é um algoritmo de escalonamento não preemptivo. "
+		+ "Isso significa que, depois que um processo começa a utilizar "
+		+ "a CPU, ele continua executando até terminar.\n\n"
+		+ "Os processos são atendidos na ordem em que chegam à fila "
+		+ "de prontos, como em uma fila comum.",
+		"SUA MISSÃO:\n\n"
+		+ "Você representa o sistema operacional! Observe a ordem "
+		+ "de chegada dos alunos e selecione sempre aquele que está "
+		+ "há mais tempo esperando. Cada aluno representa um processo, "
+		+ "e o bebedouro representa a CPU.",
+		"EXEMPLO:\n\n"
+		+ "Se P1 chega no tempo 0, P2 no tempo 1 e P3 no tempo 2, "
+		+ "a ordem de execução será P1 → P2 → P3, mesmo que P3 "
+		+ "precise de menos tempo para terminar."
 	)
 
 	instruction_screen.start_pressed.connect(

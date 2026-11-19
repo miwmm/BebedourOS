@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cwfvh751gq6k7"]
+
+[ext_resource type="Script" uid="uid://ba36hpjaglmdr" path="res://scripts/menus/difficulty_selection.gd" id="1_3qid1"]
+[ext_resource type="Texture2D" uid="uid://dwd5ni5jrhqqw" path="res://assets/backgrounds/main_menu.png" id="2_fuacl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuacl"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+bg_color = Color(0.141176, 0.0313726, 0.137255, 0.862745)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.719335, 0.0773509, 0.720017, 1)
+
+[node name="DifficultySelection" type="Control" unique_id=1668036593]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3qid1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1010710340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_fuacl")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=19098331]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fuacl")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer" unique_id=1588310655]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/CenterContainer" unique_id=922881415]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=529603834]
+layout_mode = 2
+text = "Escolha a dificuldade"
+
+[node name="SubtitleLabel" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=906102613]
+layout_mode = 2
+text = "Selecione o nível do desafio"
+
+[node name="BasicButton" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=885765118]
+layout_mode = 2
+text = "Básico (3 alunos)"
+
+[node name="IntermediateButton" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1551656074]
+layout_mode = 2
+text = "Intermediário (4 alunos)"
+
+[node name="AdvancedButton" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1014127586]
+layout_mode = 2
+text = "Avançado (5 alunos)"
+
+[node name="BackButton" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=101574152]
+layout_mode = 2
+text = "Voltar"

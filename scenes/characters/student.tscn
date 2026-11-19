@@ -31,3 +31,4 @@ vertical_alignment = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1845892106]
 position = Vector2(0, 0.25)
 shape = SubResource("RectangleShape2D_5721k")
+debug_color = Color(0, 0.6, 0.69803923, 0)

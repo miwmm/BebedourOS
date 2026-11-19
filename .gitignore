@@ -20,3 +20,10 @@ Desktop.ini
 # Temporary files
 *.tmp
 *.log
+
+# Exported game files
+/BebedourOS.exe
+/BebedourOS.zip
+
+# Godot generated import metadata
+*.import
